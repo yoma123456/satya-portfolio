@@ -114,17 +114,21 @@ function App() {
               <span className="pulsing-dot"></span>
               Mahasiswa Semester 7 Teknik Informatika
             </div>
+            
+            <div className="hero-greeting">
+              <span className="greeting-pill">✨ Hello, I'm</span>
+            </div>
+
             <h1 className="hero-name">
-              SATYA YOMA PATRIA RISKY
+              Satya <span className="gradient-text-purple-blue">Yoma.</span>
             </h1>
+            
             <h2 className="hero-role">
-              Informatics Student <span className="separator">|</span> <span className="gradient-text">Web &amp; Mobile Developer</span>
+              Web &amp; Mobile <span className="text-highlight">Developer</span>
             </h2>
+
             <p className="hero-lead">
-              Halo, saya <strong>Satya Yoma Patria Risky</strong>, mahasiswa Semester 7 Program Studi Teknik Informatika di <strong>Universitas Duta Bangsa Surakarta</strong>.
-            </p>
-            <p className="hero-bio">
-              Saya memiliki ketertarikan di bidang pengembangan website dan aplikasi mobile, serta senang mempelajari teknologi baru untuk menciptakan solusi digital yang kreatif, fungsional, dan bermanfaat.
+              Mahasiswa Teknik Informatika di <strong>Universitas Duta Bangsa Surakarta</strong> dengan fokus pada pembuatan sistem web modern, aplikasi mobile interaktif, serta solusi digital yang rapi dan fungsional.
             </p>
 
             {/* Quick Contact Chips in Hero */}
@@ -136,7 +140,7 @@ function App() {
                 className="chip-btn wa-chip"
               >
                 <span className="chip-icon">💬</span>
-                <span>WhatsApp: 0878-2405-8004</span>
+                <span>WhatsApp</span>
               </a>
               <a 
                 href="mailto:yomasatya@gamil.com" 
@@ -148,12 +152,16 @@ function App() {
             </div>
 
             <div className="hero-btns">
-              <a href="#projects" className="btn btn-primary pulse-btn">Lihat Project</a>
+              <a href="#projects" className="btn btn-primary pulse-btn">
+                <span>Explore Projects</span>
+                <span className="btn-arrow">→</span>
+              </a>
               <a href="#contact" className="btn btn-secondary">Hubungi Saya</a>
             </div>
           </div>
 
           <div className="hero-avatar-wrapper animate-float">
+            <div className="avatar-ambient-glow"></div>
             <div className="avatar-glow"></div>
             <div className="avatar-frame">
               <img 
@@ -161,9 +169,10 @@ function App() {
                 alt="Satya Yoma Patria Risky" 
                 className="profile-photo" 
               />
+              <div className="avatar-overlay-gradient"></div>
             </div>
             <div className="experience-tag">
-              <span className="shine-badge">🚀 Web &amp; Mobile Dev</span>
+              <span className="shine-badge">⚡ Informatics Student &amp; Developer</span>
             </div>
           </div>
         </div>
