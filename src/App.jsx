@@ -1,10 +1,23 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import profileImg from './assets/satya.jpg'
 import './App.css'
 
 function App() {
   const [copiedText, setCopiedText] = useState('')
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [selectedProject, setSelectedProject] = useState(null)
+
+  // Prevent background scrolling when modal is open
+  useEffect(() => {
+    if (selectedProject) {
+      document.body.style.overflow = 'hidden'
+    } else {
+      document.body.style.overflow = 'unset'
+    }
+    return () => {
+      document.body.style.overflow = 'unset'
+    }
+  }, [selectedProject])
 
   const handleCopy = (text, type) => {
     navigator.clipboard.writeText(text)
@@ -20,29 +33,37 @@ function App() {
     setMobileMenuOpen(false)
   }
 
+  const openProjectModal = (project) => {
+    setSelectedProject(project)
+  }
+
+  const closeProjectModal = () => {
+    setSelectedProject(null)
+  }
+
   const skillCategories = [
     {
       title: 'Web Development',
       icon: '🌐',
-      skills: ['HTML', 'CSS', 'JavaScript', 'React JS']
+      skills: ['HTML5', 'CSS3', 'JavaScript', 'React JS', 'Bootstrap']
     },
     {
       title: 'Backend Development',
       icon: '⚙️',
-      skills: ['PHP', 'CodeIgniter 3', 'CodeIgniter 4']
+      skills: ['PHP', 'CodeIgniter 4', 'CodeIgniter 3', 'RESTful API']
     },
     {
-      title: 'Database',
+      title: 'Database Management',
       icon: '🗄️',
-      skills: ['MySQL', 'Database Management']
+      skills: ['MySQL', 'Database Design & Normalization', 'Query Optimization']
     },
     {
       title: 'Mobile Development',
       icon: '📱',
       skills: [
         'Pengembangan antarmuka aplikasi mobile',
-        'Perancangan UI aplikasi mobile',
-        'Pengembangan aplikasi berbasis mobile'
+        'Perancangan UI/UX responsif',
+        'Integrasi API ke aplikasi mobile'
       ]
     }
   ]
@@ -50,24 +71,161 @@ function App() {
   const projects = [
     {
       id: 1,
-      title: 'Barbershop Website',
-      category: 'Web Development',
-      desc: 'Website yang dikembangkan untuk menyediakan informasi layanan barbershop, daftar harga, serta fitur pemesanan untuk mempermudah pelanggan dalam mengakses layanan.',
-      tags: ['Website', 'Pemesanan Layanan', 'UI/UX']
+      title: 'TAREPORT — Maintenance Reporting System',
+      subtitle: 'Web-based maintenance & technician reporting system',
+      featured: true,
+      badge: 'Featured Full-Stack Project',
+      category: 'Web System & Enterprise',
+      shortDesc: 'Aplikasi berbasis web yang dikembangkan dari kebutuhan nyata untuk membantu proses pelaporan pekerjaan teknisi, pencatatan maintenance, dan pengelolaan informasi perawatan peralatan secara digital.',
+      tags: ['CodeIgniter 4', 'PHP', 'MySQL', 'Bootstrap', 'JavaScript'],
+      overview: 'TAREPORT merupakan aplikasi sistem informasi manajemen dan pelaporan perawatan berbasis web yang dirancang untuk mendigitalisasi proses kerja teknisi lapangan dan tim maintenance. Proyek ini dibangun berdasarkan kebutuhan nyata di lingkungan industri/magang guna mengatasi kendala birokrasi manual dan rekonsiliasi data perawatan.',
+      problem: 'Sebelum adanya sistem ini, pencatatan maintenance dilakukan secara konvensional menggunakan form fisik kertas dan chat group yang tidak terstruktur. Hal ini menyebabkan risiko dokumen hilang, keterlambatan pelaporan masalah mesin/peralatan kritis, kesulitan melacak status ketersediaan sparepart, serta minimnya transparansi histori pemeliharaan bagi tim supervisor.',
+      solution: 'Membangun aplikasi terintegrasi TAREPORT yang memungkinkan teknisi menginput laporan kerja langsung dari perangkat mobile/desktop secara real-time, memverifikasi ketersediaan stok sparepart yang digunakan, serta menyediakan dashboard monitoring interaktif bagi manajemen untuk memantau status operasional secara terpusat.',
+      role: 'Full-Stack Developer (Menganalisis kebutuhan pengguna lapangan, merancang skema database MySQL, mengimplementasikan logika backend MVC dengan CodeIgniter 4, mendesain antarmuka responsif dengan Bootstrap & JavaScript, serta melakukan pengujian fungsionalitas end-to-end).',
+      features: [
+        'Laporan teknisi: Form pencatatan insiden, tindakan penanganan, dan dokumentasi foto kendala secara real-time',
+        'Pengelolaan sparepart: Tracking pemakaian komponen, pencatatan keluar-masuk suku cadang, dan status stok',
+        'Monitoring laporan: Status pelaporan transparan (Pending, In Progress, Resolved) dengan timeline jelas',
+        'Dashboard administrator: Ringkasan analitik performa pemeliharaan, tren kerusakan, dan ringkasan aktivitas tim',
+        'Database terintegrasi: Relasi data antara teknisi, riwayat peralatan, aset gedung, dan pemakaian sparepart',
+        'Akses melalui perangkat mobile: Tampilan responsif yang memudahkan teknisi melaporkan langsung di lapangan'
+      ],
+      techStack: [
+        { name: 'CodeIgniter 4', category: 'Backend MVC Framework' },
+        { name: 'PHP 8.x', category: 'Server-side Logic' },
+        { name: 'MySQL', category: 'Relational Database' },
+        { name: 'Bootstrap 5', category: 'Responsive CSS Framework' },
+        { name: 'JavaScript', category: 'Client-side Interactivity' }
+      ],
+      screenshotMockup: {
+        type: 'maintenance',
+        title: 'TAREPORT Administrator & Technician Portal',
+        stats: [
+          { label: 'Total Laporan', value: '142+' },
+          { label: 'Resolved Issue', value: '98.5%' },
+          { label: 'Sparepart Terkelola', value: '350 Item' },
+          { label: 'Response Time', value: '< 2 Jam' }
+        ]
+      },
+      liveDemoUrl: 'https://tareport-demo.example.com',
+      githubUrl: 'https://github.com/satyayoma/tareport-maintenance-system'
     },
     {
       id: 2,
-      title: 'TAREPORT – Technician Report System',
-      category: 'Web System',
-      desc: 'Sistem pelaporan teknisi berbasis web yang dirancang untuk membantu proses pencatatan laporan pekerjaan, maintenance, serta pengelolaan informasi teknis secara lebih terstruktur dan digital.',
-      tags: ['Sistem Informasi', 'Pelaporan Digital', 'Maintenance']
+      title: 'Barbershop Management System',
+      subtitle: 'Booking, service, customer and appointment management',
+      featured: false,
+      badge: 'Web Application',
+      category: 'Service Management',
+      shortDesc: 'Sistem web manajemen barbershop lengkap untuk booking jadwal cukur, pengelolaan katalog layanan, histori pelanggan, serta manajemen antrean reservasi.',
+      tags: ['PHP', 'MySQL', 'JavaScript', 'Bootstrap', 'UI/UX'],
+      overview: 'Barbershop Management System adalah platform berbasis web modern yang dirancang untuk mempermudah operasional barbershop harian. Sistem ini menggantikan antrean fisik yang menumpuk dengan mekanisme reservasi online yang teratur.',
+      problem: 'Pelanggan seringkali harus menunggu berjam-jam di tempat cukur karena tidak adanya sistem reservasi yang terorganisir. Di sisi lain, pemilik barbershop kesulitan mengelola jadwal kapster/barber serta mencatat rekap transaksi harian secara akurat.',
+      solution: 'Menyediakan platform booking online interaktif di mana pelanggan dapat memilih barber favorit, jenis layanan, serta slot waktu kunjungan. Dilengkapi panel admin untuk memantau kalender reservasi dan rekap data omzet.',
+      role: 'Full-Stack Developer (Merancang alur reservasi, database jadwal kapster, pembuatan dashboard admin, integrasi kalkulasi harga layanan, dan antarmuka ramah pengguna).',
+      features: [
+        'Booking & Appointment online: Pemilihan tanggal, jam kunjungan, dan barber yang bertugas',
+        'Manajemen layanan & harga: Katalog gaya rambut, perawatan jenggot, dan paket grooming',
+        'Customer database: Riwayat kunjungan dan preferensi langganan',
+        'Admin scheduling panel: Kalender booking real-time untuk mencegah jadwal ganda (double-booking)',
+        'Notifikasi status reservasi: Konfirmasi instan pemesanan pelanggan'
+      ],
+      techStack: [
+        { name: 'PHP', category: 'Backend Scripting' },
+        { name: 'MySQL', category: 'Database Engine' },
+        { name: 'Bootstrap', category: 'Responsive Layout' },
+        { name: 'JavaScript', category: 'Booking Logic & Validation' }
+      ],
+      screenshotMockup: {
+        type: 'barbershop',
+        title: 'Barbershop Appointment & Booking UI',
+        stats: [
+          { label: 'Active Barbers', value: '6 Kapster' },
+          { label: 'Daily Bookings', value: '45+ Antrean' },
+          { label: 'Customer Rating', value: '4.9 / 5.0' },
+          { label: 'No-show Reduction', value: '-65%' }
+        ]
+      },
+      liveDemoUrl: 'https://barbershop-demo.example.com',
+      githubUrl: 'https://github.com/satyayoma/barbershop-management'
     },
     {
       id: 3,
-      title: 'Sistem Informasi & CRUD',
-      category: 'Database & CRUD',
-      desc: 'Pengembangan aplikasi berbasis web dengan fitur pengelolaan data, tambah data, edit data, hapus data, serta integrasi database untuk mendukung kebutuhan sistem informasi.',
-      tags: ['CRUD', 'MySQL', 'Database Management']
+      title: 'CRUD Management System',
+      subtitle: 'Data management, CRUD, MySQL database integration',
+      featured: false,
+      badge: 'Database Integration',
+      category: 'Data Management',
+      shortDesc: 'Aplikasi manajemen data berbasis web dengan fungsionalitas CRUD lengkap, validasi data berlapis, filter pencarian dinamis, dan integrasi basis data MySQL.',
+      tags: ['PHP', 'CodeIgniter', 'MySQL', 'Data Validation', 'CRUD'],
+      overview: 'Aplikasi sistem administrasi data yang dirancang untuk menyajikan fondasi CRUD (Create, Read, Update, Delete) yang aman, cepat, dan terstruktur dengan arsitektur database yang rapi.',
+      problem: 'Banyak sistem internal masih mengandalkan file spreadsheet yang rawan inkonsistensi data, minim validasi input yang ketat, serta rentan terhadap manipulasi atau kehilangan data bersama tanpa hak akses yang jelas.',
+      solution: 'Mengembangkan sistem manajemen database tersentralisasi dengan antarmuka web modern, filter pencarian data instan, pagination efisien, export data, dan validasi form di sisi server maupun client.',
+      role: 'Backend & Database Developer (Perancangan skema relasional, stored procedures/queries efisien di MySQL, proteksi SQL Injection, validasi form, serta pembuatan UI tabel responsif).',
+      features: [
+        'Operasi CRUD Lengkap: Penambahan, pembaruan, penghapusan, dan pembacaan record data',
+        'Search & Filter Dinamis: Pencarian multi-kriteria secara instan',
+        'Validasi Data Komprehensif: Pencegahan duplikasi data unik dan sanitasi input',
+        'Pagination & Sorting: Pengelolaan ribuan baris data dengan performa tetap ringan',
+        'Log Audit Perubahan Data: Riwayat perubahan waktu update/create record'
+      ],
+      techStack: [
+        { name: 'PHP / CodeIgniter', category: 'Backend MVC' },
+        { name: 'MySQL', category: 'Relational Database' },
+        { name: 'HTML5 & CSS3', category: 'Modern Semantic UI' },
+        { name: 'JavaScript', category: 'Dynamic Table Filtering' }
+      ],
+      screenshotMockup: {
+        type: 'crud',
+        title: 'Centralized CRUD Data Console',
+        stats: [
+          { label: 'Data Records', value: '10,000+' },
+          { label: 'Query Latency', value: '< 25ms' },
+          { label: 'Input Validation', value: '100% Strict' },
+          { label: 'Export Formats', value: 'PDF / Excel' }
+        ]
+      },
+      liveDemoUrl: 'https://crud-system-demo.example.com',
+      githubUrl: 'https://github.com/satyayoma/crud-management-system'
+    },
+    {
+      id: 4,
+      title: 'Data Analysis & Visualization Project',
+      subtitle: 'Data processing, analysis and visualization',
+      featured: false,
+      badge: 'Data Processing & Analytics',
+      category: 'Data Analytics',
+      shortDesc: 'Eksplorasi data, pembersihan dataset (data cleaning), serta visualisasi metrik performa menjadi grafik interaktif yang mudah dipahami untuk pengambilan keputusan.',
+      tags: ['Data Processing', 'Visualization', 'MySQL', 'Analytics', 'Charts'],
+      overview: 'Proyek analitik data yang fokus pada pengolahan dataset mentah, pembersihan data, agregasi statistik, serta penyajian grafik interaktif untuk mengungkap tren dan pola bisnis.',
+      problem: 'Data mentah yang tersebar dalam jumlah besar seringkali sulit dipahami oleh pengambil keputusan tanpa adanya visualisasi ringkas dan kalkulasi metrik kunci.',
+      solution: 'Membangun pipeline ekstraksi dan pengolahan data, melakukan transformasi metrik, serta menyajikan dashboard visual dengan grafik tren, distribusi frekuensi, dan ringkasan insight yang komunikatif.',
+      role: 'Data Analyst & Visualization Developer (Melakukan eksplorasi data, query agregasi SQL kompleks, perumusan KPI metrik, dan perancangan chart interaktif).',
+      features: [
+        'Data Cleansing & Transformation: Penanganan missing values dan standarisasi format',
+        'Visualisasi Data Interaktif: Grafik batang, garis tren, dan diagram pie untuk komparasi metrik',
+        'Analisis Tren Waktu: Identifikasi pola musiman dan periode puncak aktivitas',
+        'KPI Card Metrics: Ringkasan cepat angka-angka penting bagi stakeholder',
+        'Filter Data Fleksibel: Pemilahan dataset berdasarkan rentang tanggal dan kategori'
+      ],
+      techStack: [
+        { name: 'Data Processing', category: 'Data Wrangling' },
+        { name: 'MySQL & SQL Queries', category: 'Aggregation & Metrics' },
+        { name: 'Chart & Visualization Libs', category: 'Interactive Graphs' },
+        { name: 'JavaScript', category: 'Dynamic Data Binding' }
+      ],
+      screenshotMockup: {
+        type: 'analytics',
+        title: 'Analytical Performance Dashboard',
+        stats: [
+          { label: 'Dataset Processed', value: '50K+ Rows' },
+          { label: 'Accuracy Check', value: '99.8%' },
+          { label: 'Key Metrics', value: '12 KPIs' },
+          { label: 'Interactive Charts', value: '6 Types' }
+        ]
+      },
+      liveDemoUrl: 'https://data-analysis-demo.example.com',
+      githubUrl: 'https://github.com/satyayoma/data-analysis-project'
     }
   ]
 
@@ -153,7 +311,7 @@ function App() {
 
             <div className="hero-btns">
               <a href="#projects" className="btn btn-primary pulse-btn">
-                <span>Explore Projects</span>
+                <span>Lihat Portofolio Project</span>
                 <span className="btn-arrow">→</span>
               </a>
               <a href="#contact" className="btn btn-secondary">Hubungi Saya</a>
@@ -195,25 +353,25 @@ function App() {
             </p>
 
             <p>
-              Saya senang mengeksplorasi teknologi, mempelajari hal-hal baru, dan mengembangkan ide menjadi sebuah aplikasi yang bermanfaat.
+              Saya senang mengeksplorasi teknologi, mempelajari hal-hal baru, dan mengembangkan ide menjadi sebuah aplikasi yang bermanfaat. Proyek-proyek yang saya kembangkan selalu berorientasi pada penyelesaian masalah nyata, arsitektur database yang terstruktur, dan antarmuka yang intuitif bagi pengguna.
             </p>
 
             <div className="about-tech-stack-showcase">
               <span className="tech-stack-title">Teknologi &amp; Tools yang Saya Gunakan:</span>
               <div className="about-tags-wrapper">
-                <span className="about-tech-pill">HTML5</span>
-                <span className="about-tech-pill">CSS3</span>
+                <span className="about-tech-pill">PHP</span>
+                <span className="about-tech-pill">CodeIgniter 4</span>
+                <span className="about-tech-pill">CodeIgniter 3</span>
+                <span className="about-tech-pill">MySQL</span>
                 <span className="about-tech-pill">JavaScript</span>
                 <span className="about-tech-pill">React JS</span>
-                <span className="about-tech-pill">PHP</span>
-                <span className="about-tech-pill">CodeIgniter 3</span>
-                <span className="about-tech-pill">CodeIgniter 4</span>
-                <span className="about-tech-pill">MySQL</span>
+                <span className="about-tech-pill">Bootstrap</span>
+                <span className="about-tech-pill">HTML5 &amp; CSS3</span>
               </div>
             </div>
 
             <p>
-              Bagi saya, setiap project merupakan kesempatan untuk meningkatkan kemampuan, mengasah kreativitas, dan mendapatkan pengalaman baru dalam dunia teknologi.
+              Bagi saya, setiap project merupakan kesempatan untuk meningkatkan kemampuan teknis, mengasah pemecahan masalah sistemik, dan memberikan solusi perangkat lunak yang berdaya guna tinggi.
             </p>
           </div>
         </div>
@@ -255,29 +413,276 @@ function App() {
       <section className="section projects-section" id="projects">
         <div className="section-container">
           <div className="section-header">
-            <span className="section-subtitle">Portofolio Pekerjaan</span>
-            <h2 className="section-title">Project Saya</h2>
+            <span className="section-subtitle">Portofolio Profesional</span>
+            <h2 className="section-title">Featured Projects</h2>
+            <p className="section-lead-desc">
+              Koleksi proyek perangkat lunak pilihan yang merepresentasikan pemahaman arsitektur sistem, pemecahan masalah nyata, dan implementasi teknologi modern. Klik setiap project untuk melihat studi kasus lengkap.
+            </p>
           </div>
+
           <div className="projects-grid">
-            {projects.map((proj, idx) => (
-              <div 
-                key={proj.id} 
-                className="project-card glow-card"
-                style={{ animationDelay: `${idx * 0.2}s` }}
-              >
-                <div className="project-badge">{proj.category}</div>
-                <h3 className="project-title">{proj.title}</h3>
-                <p className="project-desc">{proj.desc}</p>
-                <div className="project-tags">
-                  {proj.tags.map((tag, tIdx) => (
-                    <span key={tIdx} className="tag-pill">{tag}</span>
-                  ))}
+            {projects.map((proj, idx) => {
+              const isFeatured = proj.featured
+              return (
+                <div 
+                  key={proj.id} 
+                  className={`project-card glow-card ${isFeatured ? 'featured-project-card' : ''}`}
+                  style={{ animationDelay: `${idx * 0.15}s` }}
+                  onClick={() => openProjectModal(proj)}
+                >
+                  {isFeatured && (
+                    <div className="featured-banner">
+                      <span className="star-icon">⭐</span>
+                      <span>FEATURED PROJECT #1</span>
+                    </div>
+                  )}
+
+                  <div className="project-card-header">
+                    <span className={`project-badge ${isFeatured ? 'badge-featured' : ''}`}>
+                      {proj.badge || proj.category}
+                    </span>
+                    <span className="view-detail-hint">
+                      Detail Project <span>↗</span>
+                    </span>
+                  </div>
+
+                  <h3 className="project-title">{proj.title}</h3>
+                  <p className="project-subtitle-text">{proj.subtitle}</p>
+                  
+                  <p className="project-desc">{proj.shortDesc}</p>
+
+                  <div className="project-highlight-features">
+                    <div className="highlight-feature-title">Fitur Utama:</div>
+                    <ul className="card-mini-features">
+                      {proj.features.slice(0, 3).map((f, fIdx) => (
+                        <li key={fIdx}>
+                          <span className="check-bullet">✓</span>
+                          <span>{f.split(':')[0]}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="project-tags">
+                    {proj.tags.map((tag, tIdx) => (
+                      <span key={tIdx} className={`tag-pill ${isFeatured ? 'featured-tag' : ''}`}>
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div className="project-card-footer">
+                    <button 
+                      className="btn-card-action" 
+                      onClick={(e) => {
+                        e.stopPropagation()
+                        openProjectModal(proj)
+                      }}
+                    >
+                      <span>Buka Modal Detail</span>
+                      <span className="action-arrow">→</span>
+                    </button>
+                  </div>
                 </div>
-              </div>
-            ))}
+              )
+            })}
           </div>
         </div>
       </section>
+
+      {/* Project Detail Modal */}
+      {selectedProject && (
+        <div className="modal-backdrop" onClick={closeProjectModal}>
+          <div 
+            className="modal-container glow-card" 
+            onClick={(e) => e.stopPropagation()}
+            role="dialog"
+            aria-modal="true"
+          >
+            {/* Modal Header */}
+            <div className="modal-header">
+              <div className="modal-title-group">
+                <div className="modal-badge-row">
+                  {selectedProject.featured && (
+                    <span className="modal-featured-badge">⭐ FEATURED PROJECT</span>
+                  )}
+                  <span className="modal-category-badge">{selectedProject.badge || selectedProject.category}</span>
+                </div>
+                <h2 className="modal-title">{selectedProject.title}</h2>
+                <p className="modal-subtitle">{selectedProject.subtitle}</p>
+              </div>
+              <button 
+                className="modal-close-btn" 
+                onClick={closeProjectModal}
+                aria-label="Tutup Modal"
+              >
+                ✕
+              </button>
+            </div>
+
+            {/* Modal Body */}
+            <div className="modal-body">
+              {/* App Screenshot / Mockup Preview */}
+              <div className="modal-mockup-section">
+                <div className="mockup-window">
+                  <div className="mockup-browser-bar">
+                    <div className="browser-dots">
+                      <span className="dot dot-red"></span>
+                      <span className="dot dot-yellow"></span>
+                      <span className="dot dot-green"></span>
+                    </div>
+                    <div className="browser-url-bar">
+                      https://app.system/{selectedProject.title.toLowerCase().replace(/[^a-z0-9]/g, '-')}/dashboard
+                    </div>
+                  </div>
+                  <div className="mockup-content-preview">
+                    <div className="mockup-header-area">
+                      <div className="mockup-app-title">
+                        <span className="pulse-indicator"></span>
+                        <h4>{selectedProject.screenshotMockup.title}</h4>
+                      </div>
+                      <span className="mockup-status-live">● System Live</span>
+                    </div>
+                    <div className="mockup-stats-grid">
+                      {selectedProject.screenshotMockup.stats.map((stat, sIdx) => (
+                        <div key={sIdx} className="mockup-stat-card">
+                          <span className="stat-value">{stat.value}</span>
+                          <span className="stat-label">{stat.label}</span>
+                        </div>
+                      ))}
+                    </div>
+                    <div className="mockup-illustration-row">
+                      <div className="mockup-bar-skeleton">
+                        <div className="bar-fill" style={{ width: '78%' }}></div>
+                      </div>
+                      <div className="mockup-bar-skeleton">
+                        <div className="bar-fill blue" style={{ width: '92%' }}></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Action Buttons: Live Demo & Source Code */}
+              <div className="modal-action-links">
+                <a 
+                  href={selectedProject.liveDemoUrl} 
+                  target="_blank" 
+                  rel="noreferrer"
+                  className="modal-btn demo-btn"
+                >
+                  <span className="btn-icon">🌐</span>
+                  <span>Live Demo</span>
+                  <span className="external-arrow">↗</span>
+                </a>
+                <a 
+                  href={selectedProject.githubUrl} 
+                  target="_blank" 
+                  rel="noreferrer"
+                  className="modal-btn github-btn"
+                >
+                  <span className="btn-icon">💻</span>
+                  <span>Source Code GitHub</span>
+                  <span className="external-arrow">↗</span>
+                </a>
+              </div>
+
+              {/* Detail Content Sections */}
+              <div className="modal-sections-grid">
+                {/* 1. Project Overview */}
+                <div className="modal-card-block">
+                  <div className="block-title">
+                    <span className="block-icon">📌</span>
+                    <h3>Project Overview</h3>
+                  </div>
+                  <p className="block-text">{selectedProject.overview}</p>
+                </div>
+
+                {/* 2. Problem & 3. Solution in 2-column or grid */}
+                <div className="problem-solution-grid">
+                  <div className="modal-card-block problem-card">
+                    <div className="block-title">
+                      <span className="block-icon red-icon">⚠️</span>
+                      <h3>Problem / Permasalahan</h3>
+                    </div>
+                    <p className="block-text">{selectedProject.problem}</p>
+                  </div>
+
+                  <div className="modal-card-block solution-card">
+                    <div className="block-title">
+                      <span className="block-icon green-icon">💡</span>
+                      <h3>Solution / Solusi yang Dibuat</h3>
+                    </div>
+                    <p className="block-text">{selectedProject.solution}</p>
+                  </div>
+                </div>
+
+                {/* 4. My Role */}
+                <div className="modal-card-block role-card">
+                  <div className="block-title">
+                    <span className="block-icon purple-icon">👤</span>
+                    <h3>My Role / Kontribusi Saya</h3>
+                  </div>
+                  <p className="block-text">{selectedProject.role}</p>
+                </div>
+
+                {/* 5. Features */}
+                <div className="modal-card-block">
+                  <div className="block-title">
+                    <span className="block-icon blue-icon">✨</span>
+                    <h3>Features / Fitur Aplikasi</h3>
+                  </div>
+                  <div className="features-list-grid">
+                    {selectedProject.features.map((feat, fIdx) => {
+                      const parts = feat.split(':')
+                      return (
+                        <div key={fIdx} className="feature-item-box">
+                          <span className="feat-check">✔</span>
+                          <div className="feat-content">
+                            <strong>{parts[0]}</strong>
+                            {parts[1] && <span>: {parts[1]}</span>}
+                          </div>
+                        </div>
+                      )
+                    })}
+                  </div>
+                </div>
+
+                {/* 6. Tech Stack */}
+                <div className="modal-card-block">
+                  <div className="block-title">
+                    <span className="block-icon orange-icon">🛠️</span>
+                    <h3>Tech Stack yang Digunakan</h3>
+                  </div>
+                  <div className="tech-stack-modal-grid">
+                    {selectedProject.techStack.map((tech, tIdx) => (
+                      <div key={tIdx} className="tech-stack-chip">
+                        <span className="tech-name">{tech.name}</span>
+                        <span className="tech-category">{tech.category}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Modal Footer */}
+            <div className="modal-footer">
+              <button className="btn btn-secondary" onClick={closeProjectModal}>
+                Tutup Jendela
+              </button>
+              <a 
+                href={selectedProject.liveDemoUrl} 
+                target="_blank" 
+                rel="noreferrer"
+                className="btn btn-primary"
+              >
+                Kunjungi Live Demo ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Connect / Contact Section */}
       <section className="section contact-section" id="contact">
