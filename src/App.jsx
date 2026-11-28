@@ -563,30 +563,6 @@ function App() {
                 </div>
               </div>
 
-              {/* Action Buttons: Live Demo & Source Code */}
-              <div className="modal-action-links">
-                <a 
-                  href={selectedProject.liveDemoUrl} 
-                  target="_blank" 
-                  rel="noreferrer"
-                  className="modal-btn demo-btn"
-                >
-                  <span className="btn-icon">🌐</span>
-                  <span>Live Demo</span>
-                  <span className="external-arrow">↗</span>
-                </a>
-                <a 
-                  href={selectedProject.githubUrl} 
-                  target="_blank" 
-                  rel="noreferrer"
-                  className="modal-btn github-btn"
-                >
-                  <span className="btn-icon">💻</span>
-                  <span>Source Code GitHub</span>
-                  <span className="external-arrow">↗</span>
-                </a>
-              </div>
-
               {/* Detail Content Sections */}
               <div className="modal-sections-grid">
                 {/* 1. Project Overview */}
@@ -671,14 +647,6 @@ function App() {
               <button className="btn btn-secondary" onClick={closeProjectModal}>
                 Tutup Jendela
               </button>
-              <a 
-                href={selectedProject.liveDemoUrl} 
-                target="_blank" 
-                rel="noreferrer"
-                className="btn btn-primary"
-              >
-                Kunjungi Live Demo ↗
-              </a>
             </div>
           </div>
         </div>
