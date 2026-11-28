@@ -215,13 +215,6 @@ function App() {
             <p>
               Bagi saya, setiap project merupakan kesempatan untuk meningkatkan kemampuan, mengasah kreativitas, dan mendapatkan pengalaman baru dalam dunia teknologi.
             </p>
-
-            <div className="about-goal-box">
-              <span className="goal-icon">🎯</span>
-              <p className="goal-text">
-                “My goal is to <strong>keep learning</strong>, <strong>keep building</strong>, and create something meaningful through technology.”
-              </p>
-            </div>
           </div>
         </div>
       </section>
