@@ -1,9 +1,10 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import profileImg from './assets/satya.jpg'
 import './App.css'
 
 function App() {
   const [copiedText, setCopiedText] = useState('')
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
   const handleCopy = (text, type) => {
     navigator.clipboard.writeText(text)
@@ -11,21 +12,33 @@ function App() {
     setTimeout(() => setCopiedText(''), 2500)
   }
 
+  const toggleMobileMenu = () => {
+    setMobileMenuOpen(!mobileMenuOpen)
+  }
+
+  const closeMobileMenu = () => {
+    setMobileMenuOpen(false)
+  }
+
   const skillCategories = [
     {
       title: 'Web Development',
+      icon: '🌐',
       skills: ['HTML', 'CSS', 'JavaScript', 'React JS']
     },
     {
       title: 'Backend Development',
+      icon: '⚙️',
       skills: ['PHP', 'CodeIgniter 3', 'CodeIgniter 4']
     },
     {
       title: 'Database',
+      icon: '🗄️',
       skills: ['MySQL', 'Database Management']
     },
     {
       title: 'Mobile Development',
+      icon: '📱',
       skills: [
         'Pengembangan antarmuka aplikasi mobile',
         'Perancangan UI aplikasi mobile',
@@ -68,14 +81,27 @@ function App() {
       {/* Navigation */}
       <header className="navbar">
         <div className="nav-container">
-          <a href="#hero" className="logo">
+          <a href="#hero" className="logo" onClick={closeMobileMenu}>
             SATYA<span>.DEV</span>
           </a>
-          <nav className="nav-links">
-            <a href="#about">Tentang</a>
-            <a href="#skills">Skills</a>
-            <a href="#projects">Project</a>
-            <a href="#contact" className="nav-contact-btn">Let's Connect</a>
+
+          {/* Hamburger toggle for mobile */}
+          <button 
+            className={`hamburger-btn ${mobileMenuOpen ? 'open' : ''}`} 
+            onClick={toggleMobileMenu}
+            aria-label="Toggle Menu"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+
+          <nav className={`nav-links ${mobileMenuOpen ? 'mobile-nav-active' : ''}`}>
+            <a href="#hero" onClick={closeMobileMenu} className="mobile-only-link">Home</a>
+            <a href="#about" onClick={closeMobileMenu}>Tentang</a>
+            <a href="#skills" onClick={closeMobileMenu}>Skills</a>
+            <a href="#projects" onClick={closeMobileMenu}>Project</a>
+            <a href="#contact" onClick={closeMobileMenu} className="nav-contact-btn">Let's Connect</a>
           </nav>
         </div>
       </header>
@@ -179,7 +205,7 @@ function App() {
                 style={{ animationDelay: `${idx * 0.15}s` }}
               >
                 <div className="cat-header">
-                  <span className="cat-icon-animated">✦</span>
+                  <span className="cat-icon-animated">{cat.icon || '✦'}</span>
                   <h3 className="cat-title">{cat.title}</h3>
                 </div>
                 <ul className="skills-list">
