@@ -41,6 +41,41 @@ function App() {
     setSelectedProject(null)
   }
 
+  const journeyTimeline = [
+    {
+      year: '2023',
+      phase: 'Start Informatics',
+      badge: 'Academic Foundation',
+      icon: '🎓',
+      desc: 'Memulai perjalanan pendidikan S1 Teknik Informatika di Universitas Duta Bangsa Surakarta. Membangun fondasi kuat dalam logika komputasi, algoritma pemrograman, dan arsitektur sistem.',
+      highlights: ['S1 Teknik Informatika', 'Universitas Duta Bangsa Surakarta', 'Algoritma & Struktur Data']
+    },
+    {
+      year: 'Fase Eksplorasi',
+      phase: 'Web Development Journey',
+      badge: 'Skill Expansion',
+      icon: '💻',
+      desc: 'Mulai mempelajari HTML, CSS, JavaScript, PHP, database, dan pengembangan aplikasi web. Fokus mendalami pemodelan data relasional dan arsitektur MVC.',
+      highlights: ['HTML5 & CSS3', 'JavaScript Modern', 'PHP & CodeIgniter', 'MySQL Database']
+    },
+    {
+      year: 'Pengalaman Nyata',
+      phase: 'Real-World Project & Internship',
+      badge: 'Practical Implementation',
+      icon: '🚀',
+      desc: 'Mengembangkan sistem berbasis web dan menerapkan ilmu informatika pada kebutuhan dunia kerja nyata, seperti merancang TAREPORT (Maintenance Reporting System) di lingkungan magang.',
+      highlights: ['Sistem Informasi TAREPORT', 'Penyelesaian Masalah Industri', 'Full-Stack Integration']
+    },
+    {
+      year: 'Masa Depan',
+      phase: 'Next Goal — Professional Developer',
+      badge: 'Continuous Growth',
+      icon: '🎯',
+      desc: 'Mengembangkan kemampuan Full-Stack Web Development, API, database dan deployment modern guna menghasilkan perangkat lunak yang andal, scalable, dan bernilai guna tinggi.',
+      highlights: ['Advanced Full-Stack Engineering', 'RESTful API & Services', 'Cloud Deployment & Optimasi']
+    }
+  ]
+
   const skillCategories = [
     {
       title: 'Web Development',
@@ -257,6 +292,7 @@ function App() {
           <nav className={`nav-links ${mobileMenuOpen ? 'mobile-nav-active' : ''}`}>
             <a href="#hero" onClick={closeMobileMenu} className="mobile-only-link">Home</a>
             <a href="#about" onClick={closeMobileMenu}>Tentang</a>
+            <a href="#journey" onClick={closeMobileMenu}>Perjalanan</a>
             <a href="#skills" onClick={closeMobileMenu}>Skills</a>
             <a href="#projects" onClick={closeMobileMenu}>Project</a>
             <a href="#contact" onClick={closeMobileMenu} className="nav-contact-btn">Let's Connect</a>
@@ -373,6 +409,57 @@ function App() {
             <p>
               Bagi saya, setiap project merupakan kesempatan untuk meningkatkan kemampuan teknis, mengasah pemecahan masalah sistemik, dan memberikan solusi perangkat lunak yang berdaya guna tinggi.
             </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Developer Journey Section */}
+      <section className="section journey-section" id="journey">
+        <div className="section-container">
+          <div className="section-header">
+            <span className="section-subtitle">Roadmap &amp; Milestones</span>
+            <h2 className="section-title">Perjalanan Developer</h2>
+            <p className="section-lead-desc">
+              Perjalanan dedikasi saya dalam menempuh pendidikan teknik informatika hingga mengasah keahlian software engineering melalui proyek nyata.
+            </p>
+          </div>
+
+          <div className="timeline-wrapper">
+            <div className="timeline-central-line"></div>
+            <div className="timeline-cards-list">
+              {journeyTimeline.map((item, idx) => (
+                <div 
+                  key={idx} 
+                  className={`timeline-item ${idx % 2 === 0 ? 'timeline-left' : 'timeline-right'}`}
+                  style={{ animationDelay: `${idx * 0.15}s` }}
+                >
+                  <div className="timeline-marker">
+                    <span className="marker-inner-dot"></span>
+                  </div>
+
+                  <div className="timeline-card glow-card">
+                    <div className="timeline-card-header">
+                      <div className="timeline-badge-group">
+                        <span className="timeline-year-tag">{item.year}</span>
+                        <span className="timeline-phase-badge">{item.badge}</span>
+                      </div>
+                      <span className="timeline-card-icon">{item.icon}</span>
+                    </div>
+
+                    <h3 className="timeline-phase-title">{item.phase}</h3>
+                    <p className="timeline-desc">{item.desc}</p>
+
+                    <div className="timeline-highlights">
+                      {item.highlights.map((hl, hIdx) => (
+                        <span key={hIdx} className="timeline-pill">
+                          <span className="pill-sparkle">✦</span> {hl}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
