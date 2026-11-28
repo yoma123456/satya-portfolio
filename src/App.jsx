@@ -82,7 +82,7 @@ function App() {
       <header className="navbar">
         <div className="nav-container">
           <a href="#hero" className="logo" onClick={closeMobileMenu}>
-            SATYA<span>.DEV</span>
+            SATYA <span>YOMA</span>
           </a>
 
           {/* Hamburger toggle for mobile */}
