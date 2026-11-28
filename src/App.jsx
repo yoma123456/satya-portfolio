@@ -182,19 +182,46 @@ function App() {
       <section className="section about-section" id="about">
         <div className="section-container">
           <div className="section-header">
-            <span className="section-subtitle">Profil Singkat</span>
-            <h2 className="section-title">Tentang Saya</h2>
+            <span className="section-subtitle">Discover My Story</span>
+            <h2 className="section-title">About Me</h2>
           </div>
           <div className="about-card glow-card">
-            <p>
-              Saya merupakan mahasiswa Teknik Informatika yang memiliki minat dalam pengembangan website dan aplikasi mobile. Saya senang mempelajari bagaimana teknologi dapat digunakan untuk membangun sistem yang mempermudah pekerjaan, meningkatkan efisiensi, dan memberikan pengalaman pengguna yang baik.
+            <div className="about-greeting-badge">
+              <span>👋 Hello! I'm <strong>Satya Yoma Patria Risky</strong></span>
+            </div>
+            
+            <p className="about-highlight-text">
+              Saya merupakan mahasiswa Semester 7 Program Studi <strong>S1 Teknik Informatika</strong> di <strong>Universitas Duta Bangsa Surakarta</strong> yang memiliki ketertarikan mendalam dalam bidang <span className="gradient-highlight">Web Development</span> dan <span className="gradient-highlight">Mobile Development</span>.
             </p>
+
             <p>
-              Saya memiliki pengalaman dalam membuat dan mengembangkan website menggunakan <strong>HTML, CSS, JavaScript, React JS</strong>, serta <strong>CodeIgniter 3</strong> dan <strong>CodeIgniter 4</strong>. Saya juga memiliki ketertarikan dalam pengembangan tampilan antarmuka, pengelolaan database, dan pembuatan sistem berbasis web.
+              Saya senang mengeksplorasi teknologi, mempelajari hal-hal baru, dan mengembangkan ide menjadi sebuah aplikasi yang bermanfaat.
             </p>
+
+            <div className="about-tech-stack-showcase">
+              <span className="tech-stack-title">Teknologi &amp; Tools yang Saya Gunakan:</span>
+              <div className="about-tags-wrapper">
+                <span className="about-tech-pill">HTML5</span>
+                <span className="about-tech-pill">CSS3</span>
+                <span className="about-tech-pill">JavaScript</span>
+                <span className="about-tech-pill">React JS</span>
+                <span className="about-tech-pill">PHP</span>
+                <span className="about-tech-pill">CodeIgniter 3</span>
+                <span className="about-tech-pill">CodeIgniter 4</span>
+                <span className="about-tech-pill">MySQL</span>
+              </div>
+            </div>
+
             <p>
-              Saya terus berusaha meningkatkan kemampuan, memperluas pengetahuan di bidang teknologi, dan mengembangkan project sebagai bentuk penerapan ilmu yang telah saya pelajari.
+              Bagi saya, setiap project merupakan kesempatan untuk meningkatkan kemampuan, mengasah kreativitas, dan mendapatkan pengalaman baru dalam dunia teknologi.
             </p>
+
+            <div className="about-goal-box">
+              <span className="goal-icon">🎯</span>
+              <p className="goal-text">
+                “My goal is to <strong>keep learning</strong>, <strong>keep building</strong>, and create something meaningful through technology.”
+              </p>
+            </div>
           </div>
         </div>
       </section>
