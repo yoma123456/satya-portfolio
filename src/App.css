@@ -52,32 +52,32 @@ body {
     radial-gradient(ellipse at 50% 0%, rgba(99, 102, 241, 0.15) 0%, transparent 65%),
     radial-gradient(ellipse at 80% 50%, rgba(168, 85, 247, 0.08) 0%, transparent 50%),
     radial-gradient(ellipse at 20% 80%, rgba(56, 189, 248, 0.08) 0%, transparent 50%);
-  background-attachment: fixed;
 }
 
 /* Subtle Animated Ambient Glows */
 .blob {
   position: fixed;
   border-radius: 50%;
-  filter: blur(100px);
   z-index: -1;
   pointer-events: none;
-  opacity: 0.28;
+  opacity: 0.45;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
   animation: floatAmbient 18s infinite alternate ease-in-out;
 }
 
 .blob-1 {
-  width: 500px;
-  height: 500px;
-  background: radial-gradient(circle, #8b5cf6 0%, #3b82f6 70%, transparent 100%);
+  width: 560px;
+  height: 560px;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.45) 0%, rgba(59, 130, 246, 0.18) 45%, transparent 72%);
   top: -120px;
   left: -80px;
 }
 
 .blob-2 {
-  width: 550px;
-  height: 550px;
-  background: radial-gradient(circle, #a855f7 0%, #6366f1 70%, transparent 100%);
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.45) 0%, rgba(99, 102, 241, 0.18) 45%, transparent 72%);
   bottom: 5%;
   right: -120px;
   animation-duration: 22s;
@@ -85,9 +85,9 @@ body {
 }
 
 .blob-3 {
-  width: 420px;
-  height: 420px;
-  background: radial-gradient(circle, #38bdf8 0%, #6366f1 70%, transparent 100%);
+  width: 480px;
+  height: 480px;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.4) 0%, rgba(99, 102, 241, 0.16) 45%, transparent 72%);
   top: 40%;
   left: 25%;
   animation-duration: 20s;
@@ -118,11 +118,12 @@ body {
   position: sticky;
   top: 0;
   z-index: 100;
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  background: rgba(5, 7, 14, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  background: rgba(5, 7, 14, 0.82);
   border-bottom: 1px solid var(--border-subtle);
-  transition: all 0.3s ease;
+  transform: translateZ(0);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
 .nav-container {
