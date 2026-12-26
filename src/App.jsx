@@ -47,8 +47,8 @@ function App() {
       phase: 'Start Informatics',
       badge: 'Academic Foundation',
       icon: '🎓',
-      desc: 'Memulai perjalanan pendidikan S1 Teknik Informatika di Universitas Duta Bangsa Surakarta. Membangun fondasi kuat dalam logika komputasi, algoritma pemrograman, dan arsitektur sistem.',
-      highlights: ['S1 Teknik Informatika', 'Universitas Duta Bangsa Surakarta', 'Algoritma & Struktur Data']
+      desc: 'Memulai perjalanan pendidikan S1 Teknik Informatika. Membangun fondasi kuat dalam logika komputasi, algoritma pemrograman, dan arsitektur sistem.',
+      highlights: ['S1 Teknik Informatika', 'Mahasiswa Semester 7', 'Algoritma & Struktur Data']
     },
     {
       year: 'Fase Eksplorasi',
@@ -322,7 +322,7 @@ function App() {
             </h2>
 
             <p className="hero-lead">
-              Mahasiswa Teknik Informatika di <strong>Universitas Duta Bangsa Surakarta</strong> dengan fokus pada pembuatan sistem web modern, aplikasi mobile interaktif, serta solusi digital yang rapi dan fungsional.
+              Mahasiswa Semester 7 Teknik Informatika dengan fokus pada pembuatan sistem web modern, aplikasi mobile interaktif, serta solusi digital yang rapi dan fungsional.
             </p>
 
             {/* Quick Contact Chips in Hero */}
@@ -385,7 +385,7 @@ function App() {
             </div>
             
             <p className="about-highlight-text">
-              Saya merupakan mahasiswa Semester 7 Program Studi <strong>S1 Teknik Informatika</strong> di <strong>Universitas Duta Bangsa Surakarta</strong> yang memiliki ketertarikan mendalam dalam bidang <span className="gradient-highlight">Web Development</span> dan <span className="gradient-highlight">Mobile Development</span>.
+              Saya merupakan mahasiswa Semester 7 Program Studi <strong>S1 Teknik Informatika</strong> yang memiliki ketertarikan mendalam dalam bidang <span className="gradient-highlight">Web Development</span> dan <span className="gradient-highlight">Mobile Development</span>.
             </p>
 
             <p>
@@ -836,7 +836,7 @@ function App() {
       <footer className="footer">
         <div className="section-container footer-content">
           <p>© {new Date().getFullYear()} <strong>SATYA YOMA PATRIA RISKY</strong>. All rights reserved.</p>
-          <p className="built-with">Universitas Duta Bangsa Surakarta • Teknik Informatika</p>
+          <p className="built-with">Mahasiswa Semester 7 • Teknik Informatika</p>
         </div>
       </footer>
     </div>
